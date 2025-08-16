@@ -1,0 +1,258 @@
+/* 4RnH — Today Frame (vr-frame-gm1)
+   Grid: 17 columns (A..Q) x 12 rows (1..12)
+   Column weights: A=1.5, B=.5, C..Q=1
+   Rows: 12 equal heights
+   Viewport-fit container keeps aspect-ratio 17:12 for square-ish cells.
+*/
+:root{
+  --bg: #f5f5f7;
+  --grid-bg: #fff;
+  --line: #6f6f6f;             /* slightly darker for visual clarity on phones */
+  --company-grey: #D9D9D9;     /* Excel: White, Background 1, Darker 15% (approx) */
+  --company-green: #9AD29A;    /* Accent 6, Lighter 40% (approx) */
+}
+
+*{box-sizing:border-box;}
+html, body{height:100%; margin:0; background:var(--bg); font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif;}
+
+.viewport{
+  width: 100vw;
+  height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 8px;
+}
+
+/* Grid container sized to keep cells ~square using 17:12 ratio */
+.grid-17x12{
+  width: min(100vw - 16px, (17/12) * (100vh - 16px));
+  aspect-ratio: 17 / 12;
+  background: var(--grid-bg);
+  display:grid;
+  border: 2px solid var(--line);
+  grid-template-columns:
+    [a] 1.5fr [b] .5fr [c] 1fr [d] 1fr [e] 1fr [f] 1fr [g] 1fr [h] 1fr
+    [i] 1fr [j] 1fr [k] 1fr [l] 1fr [m] 1fr [n] 1fr [o] 1fr [p] 1fr [q] 1fr;
+  grid-template-rows: repeat(12, 1fr);
+  box-shadow: 0 6px 24px rgba(0,0,0,.06);
+}
+
+/* Base cell borders: horizontal thin (1px), vertical thick (2px) */
+.cell{
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid var(--line);
+  border-right: 2px solid var(--line);
+  min-width: 0; min-height: 0;
+}
+
+/* Background helpers */
+.bg-company-grey{ background: var(--company-grey); }
+.bg-company-green{ background: var(--company-green); }
+
+/* Position helpers a1..q12 */
+.a1{ grid-column: a; grid-row: 1; }
+.b1{ grid-column: b; grid-row: 1; }
+.c1{ grid-column: c; grid-row: 1; }
+.d1{ grid-column: d; grid-row: 1; }
+.e1{ grid-column: e; grid-row: 1; }
+.f1{ grid-column: f; grid-row: 1; }
+.g1{ grid-column: g; grid-row: 1; }
+.h1{ grid-column: h; grid-row: 1; }
+.i1{ grid-column: i; grid-row: 1; }
+.j1{ grid-column: j; grid-row: 1; }
+.k1{ grid-column: k; grid-row: 1; }
+.l1{ grid-column: l; grid-row: 1; }
+.m1{ grid-column: m; grid-row: 1; }
+.n1{ grid-column: n; grid-row: 1; }
+.o1{ grid-column: o; grid-row: 1; }
+.p1{ grid-column: p; grid-row: 1; }
+.q1{ grid-column: q; grid-row: 1; }
+.a2{ grid-column: a; grid-row: 2; }
+.b2{ grid-column: b; grid-row: 2; }
+.c2{ grid-column: c; grid-row: 2; }
+.d2{ grid-column: d; grid-row: 2; }
+.e2{ grid-column: e; grid-row: 2; }
+.f2{ grid-column: f; grid-row: 2; }
+.g2{ grid-column: g; grid-row: 2; }
+.h2{ grid-column: h; grid-row: 2; }
+.i2{ grid-column: i; grid-row: 2; }
+.j2{ grid-column: j; grid-row: 2; }
+.k2{ grid-column: k; grid-row: 2; }
+.l2{ grid-column: l; grid-row: 2; }
+.m2{ grid-column: m; grid-row: 2; }
+.n2{ grid-column: n; grid-row: 2; }
+.o2{ grid-column: o; grid-row: 2; }
+.p2{ grid-column: p; grid-row: 2; }
+.q2{ grid-column: q; grid-row: 2; }
+.a3{ grid-column: a; grid-row: 3; }
+.b3{ grid-column: b; grid-row: 3; }
+.c3{ grid-column: c; grid-row: 3; }
+.d3{ grid-column: d; grid-row: 3; }
+.e3{ grid-column: e; grid-row: 3; }
+.f3{ grid-column: f; grid-row: 3; }
+.g3{ grid-column: g; grid-row: 3; }
+.h3{ grid-column: h; grid-row: 3; }
+.i3{ grid-column: i; grid-row: 3; }
+.j3{ grid-column: j; grid-row: 3; }
+.k3{ grid-column: k; grid-row: 3; }
+.l3{ grid-column: l; grid-row: 3; }
+.m3{ grid-column: m; grid-row: 3; }
+.n3{ grid-column: n; grid-row: 3; }
+.o3{ grid-column: o; grid-row: 3; }
+.p3{ grid-column: p; grid-row: 3; }
+.q3{ grid-column: q; grid-row: 3; }
+.a4{ grid-column: a; grid-row: 4; }
+.b4{ grid-column: b; grid-row: 4; }
+.c4{ grid-column: c; grid-row: 4; }
+.d4{ grid-column: d; grid-row: 4; }
+.e4{ grid-column: e; grid-row: 4; }
+.f4{ grid-column: f; grid-row: 4; }
+.g4{ grid-column: g; grid-row: 4; }
+.h4{ grid-column: h; grid-row: 4; }
+.i4{ grid-column: i; grid-row: 4; }
+.j4{ grid-column: j; grid-row: 4; }
+.k4{ grid-column: k; grid-row: 4; }
+.l4{ grid-column: l; grid-row: 4; }
+.m4{ grid-column: m; grid-row: 4; }
+.n4{ grid-column: n; grid-row: 4; }
+.o4{ grid-column: o; grid-row: 4; }
+.p4{ grid-column: p; grid-row: 4; }
+.q4{ grid-column: q; grid-row: 4; }
+.a5{ grid-column: a; grid-row: 5; }
+.b5{ grid-column: b; grid-row: 5; }
+.c5{ grid-column: c; grid-row: 5; }
+.d5{ grid-column: d; grid-row: 5; }
+.e5{ grid-column: e; grid-row: 5; }
+.f5{ grid-column: f; grid-row: 5; }
+.g5{ grid-column: g; grid-row: 5; }
+.h5{ grid-column: h; grid-row: 5; }
+.i5{ grid-column: i; grid-row: 5; }
+.j5{ grid-column: j; grid-row: 5; }
+.k5{ grid-column: k; grid-row: 5; }
+.l5{ grid-column: l; grid-row: 5; }
+.m5{ grid-column: m; grid-row: 5; }
+.n5{ grid-column: n; grid-row: 5; }
+.o5{ grid-column: o; grid-row: 5; }
+.p5{ grid-column: p; grid-row: 5; }
+.q5{ grid-column: q; grid-row: 5; }
+.a6{ grid-column: a; grid-row: 6; }
+.b6{ grid-column: b; grid-row: 6; }
+.c6{ grid-column: c; grid-row: 6; }
+.d6{ grid-column: d; grid-row: 6; }
+.e6{ grid-column: e; grid-row: 6; }
+.f6{ grid-column: f; grid-row: 6; }
+.g6{ grid-column: g; grid-row: 6; }
+.h6{ grid-column: h; grid-row: 6; }
+.i6{ grid-column: i; grid-row: 6; }
+.j6{ grid-column: j; grid-row: 6; }
+.k6{ grid-column: k; grid-row: 6; }
+.l6{ grid-column: l; grid-row: 6; }
+.m6{ grid-column: m; grid-row: 6; }
+.n6{ grid-column: n; grid-row: 6; }
+.o6{ grid-column: o; grid-row: 6; }
+.p6{ grid-column: p; grid-row: 6; }
+.q6{ grid-column: q; grid-row: 6; }
+.a7{ grid-column: a; grid-row: 7; }
+.b7{ grid-column: b; grid-row: 7; }
+.c7{ grid-column: c; grid-row: 7; }
+.d7{ grid-column: d; grid-row: 7; }
+.e7{ grid-column: e; grid-row: 7; }
+.f7{ grid-column: f; grid-row: 7; }
+.g7{ grid-column: g; grid-row: 7; }
+.h7{ grid-column: h; grid-row: 7; }
+.i7{ grid-column: i; grid-row: 7; }
+.j7{ grid-column: j; grid-row: 7; }
+.k7{ grid-column: k; grid-row: 7; }
+.l7{ grid-column: l; grid-row: 7; }
+.m7{ grid-column: m; grid-row: 7; }
+.n7{ grid-column: n; grid-row: 7; }
+.o7{ grid-column: o; grid-row: 7; }
+.p7{ grid-column: p; grid-row: 7; }
+.q7{ grid-column: q; grid-row: 7; }
+.a8{ grid-column: a; grid-row: 8; }
+.b8{ grid-column: b; grid-row: 8; }
+.c8{ grid-column: c; grid-row: 8; }
+.d8{ grid-column: d; grid-row: 8; }
+.e8{ grid-column: e; grid-row: 8; }
+.f8{ grid-column: f; grid-row: 8; }
+.g8{ grid-column: g; grid-row: 8; }
+.h8{ grid-column: h; grid-row: 8; }
+.i8{ grid-column: i; grid-row: 8; }
+.j8{ grid-column: j; grid-row: 8; }
+.k8{ grid-column: k; grid-row: 8; }
+.l8{ grid-column: l; grid-row: 8; }
+.m8{ grid-column: m; grid-row: 8; }
+.n8{ grid-column: n; grid-row: 8; }
+.o8{ grid-column: o; grid-row: 8; }
+.p8{ grid-column: p; grid-row: 8; }
+.q8{ grid-column: q; grid-row: 8; }
+.a9{ grid-column: a; grid-row: 9; }
+.b9{ grid-column: b; grid-row: 9; }
+.c9{ grid-column: c; grid-row: 9; }
+.d9{ grid-column: d; grid-row: 9; }
+.e9{ grid-column: e; grid-row: 9; }
+.f9{ grid-column: f; grid-row: 9; }
+.g9{ grid-column: g; grid-row: 9; }
+.h9{ grid-column: h; grid-row: 9; }
+.i9{ grid-column: i; grid-row: 9; }
+.j9{ grid-column: j; grid-row: 9; }
+.k9{ grid-column: k; grid-row: 9; }
+.l9{ grid-column: l; grid-row: 9; }
+.m9{ grid-column: m; grid-row: 9; }
+.n9{ grid-column: n; grid-row: 9; }
+.o9{ grid-column: o; grid-row: 9; }
+.p9{ grid-column: p; grid-row: 9; }
+.q9{ grid-column: q; grid-row: 9; }
+.a10{ grid-column: a; grid-row: 10; }
+.b10{ grid-column: b; grid-row: 10; }
+.c10{ grid-column: c; grid-row: 10; }
+.d10{ grid-column: d; grid-row: 10; }
+.e10{ grid-column: e; grid-row: 10; }
+.f10{ grid-column: f; grid-row: 10; }
+.g10{ grid-column: g; grid-row: 10; }
+.h10{ grid-column: h; grid-row: 10; }
+.i10{ grid-column: i; grid-row: 10; }
+.j10{ grid-column: j; grid-row: 10; }
+.k10{ grid-column: k; grid-row: 10; }
+.l10{ grid-column: l; grid-row: 10; }
+.m10{ grid-column: m; grid-row: 10; }
+.n10{ grid-column: n; grid-row: 10; }
+.o10{ grid-column: o; grid-row: 10; }
+.p10{ grid-column: p; grid-row: 10; }
+.q10{ grid-column: q; grid-row: 10; }
+.a11{ grid-column: a; grid-row: 11; }
+.b11{ grid-column: b; grid-row: 11; }
+.c11{ grid-column: c; grid-row: 11; }
+.d11{ grid-column: d; grid-row: 11; }
+.e11{ grid-column: e; grid-row: 11; }
+.f11{ grid-column: f; grid-row: 11; }
+.g11{ grid-column: g; grid-row: 11; }
+.h11{ grid-column: h; grid-row: 11; }
+.i11{ grid-column: i; grid-row: 11; }
+.j11{ grid-column: j; grid-row: 11; }
+.k11{ grid-column: k; grid-row: 11; }
+.l11{ grid-column: l; grid-row: 11; }
+.m11{ grid-column: m; grid-row: 11; }
+.n11{ grid-column: n; grid-row: 11; }
+.o11{ grid-column: o; grid-row: 11; }
+.p11{ grid-column: p; grid-row: 11; }
+.q11{ grid-column: q; grid-row: 11; }
+.a12{ grid-column: a; grid-row: 12; }
+.b12{ grid-column: b; grid-row: 12; }
+.c12{ grid-column: c; grid-row: 12; }
+.d12{ grid-column: d; grid-row: 12; }
+.e12{ grid-column: e; grid-row: 12; }
+.f12{ grid-column: f; grid-row: 12; }
+.g12{ grid-column: g; grid-row: 12; }
+.h12{ grid-column: h; grid-row: 12; }
+.i12{ grid-column: i; grid-row: 12; }
+.j12{ grid-column: j; grid-row: 12; }
+.k12{ grid-column: k; grid-row: 12; }
+.l12{ grid-column: l; grid-row: 12; }
+.m12{ grid-column: m; grid-row: 12; }
+.n12{ grid-column: n; grid-row: 12; }
+.o12{ grid-column: o; grid-row: 12; }
+.p12{ grid-column: p; grid-row: 12; }
+.q12{ grid-column: q; grid-row: 12; }
